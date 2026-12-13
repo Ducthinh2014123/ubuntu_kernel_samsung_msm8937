@@ -73,6 +73,11 @@ make -j$(nproc) ARCH=arm64 LLVM=1 Image.gz modules qcom/msm8917-samsung-gta2slte
 - `patches/` — kernel patches (`0001`–`0016` from `samsung-t385-postmarketos`)
 - `config/` — base kernel config (`config-postmarketos-qcom-msm89x7.aarch64`)
 - `audio/` — working PipeWire/ALSA UCM `HiFi.conf` for `TFA9890`
-- `scripts/` — `build_ubuntu_sdcard.sh`, `fix_sdcard_desktop.sh`, and TFA9890 I2C/DSP research scripts
+- `scripts/` — `build_ubuntu_sdcard.sh`, `build_ubuntu_server_sdcard.sh` (minimal headless **Ubuntu 24.04 Server**, `~179 MB` RAM, `~569 MB` disk), `fix_sdcard_desktop.sh`, and TFA9890 I2C/DSP research scripts
+
+## Branches
+
+- `ubuntu-24.04` — Ubuntu 24.04 (Noble) ARM64 **Desktop**
+- `ubuntu-24.04-server` — Ubuntu 24.04 (Noble) ARM64 **Server** (headless, triple-boot capable alongside Desktop & LineageOS)
 
 *No proprietary firmware blobs (`Tfa9890.cnt`, `WCNSS_*`, `adsp.*`, etc.) are included in this repository.*
