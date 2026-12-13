@@ -1,0 +1,7 @@
+*.img
+*.cnt
+*.bin
+*.keystore
+__pycache__/
+*.pyc
+.DS_Store
