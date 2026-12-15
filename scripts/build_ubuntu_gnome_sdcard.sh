@@ -95,7 +95,10 @@ apt-get install -y --no-install-recommends \
     zram-tools i2c-tools python3 \
     lightdm lightdm-gtk-greeter xorg xserver-xorg-input-libinput \
     gnome-session gnome-shell gnome-control-center gnome-terminal nautilus \
-    gnome-tweaks adwaita-icon-theme fonts-dejavu-core \
+    gnome-tweaks ubuntu-session gnome-shell-extension-ubuntu-dock \
+    yaru-theme-gtk yaru-theme-icon yaru-theme-gnome-shell \
+    hicolor-icon-theme librsvg2-common fonts-ubuntu adwaita-icon-theme fonts-dejavu-core \
+    iio-sensor-proxy \
     mesa-utils libgl1-mesa-dri \
     pipewire pipewire-pulse wireplumber alsa-utils \
     bluez rfkill
@@ -120,14 +123,18 @@ rm -rf /var/lib/apt/lists/*
 CHROOT_EOF
 
 echo "[5/7] Installing SM-T385 GNOME configs, services & initramfs..."
-# LightDM autologin into GNOME session
+# LightDM autologin into Ubuntu GNOME session
 mkdir -p "$ROOTFS/etc/lightdm/lightdm.conf.d"
 cat > "$ROOTFS/etc/lightdm/lightdm.conf.d/50-gta2slte-gnome.conf" << 'EOF'
 [Seat:*]
 autologin-user=ubuntu
 autologin-user-timeout=0
-user-session=gnome
+user-session=ubuntu
 EOF
+
+# Prevent GTK4 (Settings/Nautilus) GPU hangs on Adreno 306 (FD306A)
+# while keeping GNOME Shell compositor hardware-accelerated.
+grep -q '^GSK_RENDERER=' "$ROOTFS/etc/environment" 2>/dev/null || echo 'GSK_RENDERER=cairo' >> "$ROOTFS/etc/environment"
 
 # Keep Wi-Fi awake & leave USB gadget unmanaged for 10.15.19.82 SSH
 mkdir -p "$ROOTFS/etc/NetworkManager/conf.d"
@@ -141,13 +148,19 @@ cat > "$ROOTFS/etc/NetworkManager/conf.d/99-unmanaged-usb0.conf" << 'EOF'
 unmanaged-devices=interface-name:usb0;interface-name:enxdeadbeefcafe;mac:de:ad:be:ef:ca:fe
 EOF
 
-# Symlink firmware from apnhlos partition at boot
+# Symlink firmware from apnhlos & modem partitions at boot
 cat > "$ROOTFS/usr/local/sbin/t385-modem-fw.sh" << 'EOF'
 #!/bin/sh
-mkdir -p /mnt/apnhlos /lib/firmware
+mkdir -p /mnt/apnhlos /mnt/modem /lib/firmware
 if [ -e /dev/disk/by-partlabel/apnhlos ]; then
     mount -o ro /dev/disk/by-partlabel/apnhlos /mnt/apnhlos 2>/dev/null || true
     for f in /mnt/apnhlos/image/wcnss.* /mnt/apnhlos/image/adsp.* /mnt/apnhlos/image/venus.*; do
+        [ -e "$f" ] && ln -sf "$f" "/lib/firmware/$(basename "$f")"
+    done
+fi
+if [ -e /dev/disk/by-partlabel/modem ]; then
+    mount -o ro /dev/disk/by-partlabel/modem /mnt/modem 2>/dev/null || true
+    for f in /mnt/modem/image/adsp.* /mnt/modem/image/wcnss.* /mnt/modem/image/venus.*; do
         [ -e "$f" ] && ln -sf "$f" "/lib/firmware/$(basename "$f")"
     done
 fi
