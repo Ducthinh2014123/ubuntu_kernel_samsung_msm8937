@@ -20,7 +20,7 @@ Based on:
 | Bottom Loudspeaker (`NXP TFA9890`) | ✅ | Fixed via **`qcom,sd-lines = <0>;`** (stock mainline `snd_soc_tfa989x`, no `Tfa9890.cnt` needed!) |
 | Earpiece (`EAR_S`) | ✅ | `PRI_MI2S_RX` |
 | Auto-rotate (`lis2hh12`) | ✅ | Synced with `xrandr` + `xinput` |
-| Battery / Charger (`sm5703`) | ✅ | Fuelgauge + charging status working |
+| Battery / Charger (`sm5703`) | ✅ | Fixed via **`nCHGEN` = TLMM GPIO 129 LOW** (`gpioset --mode=signal gpiochip0 129=0`) + `udevadm trigger` for `UPower` (enables real charging, `STATUS3=0x03`, lightning icon ⚡) |
 | USB-C OTG Host | ⚠️ | `ci_hdrc` EHCI host works with `dr_mode = "host"`, but `s2mm005` PD/CC controller (`4-0033`) has no mainline driver yet |
 
 ## Key Fix: `TFA9890` Bottom Loudspeaker
