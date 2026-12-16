@@ -93,7 +93,7 @@ apt-get install -y --no-install-recommends \
     iproute2 iputils-ping curl wget git htop nano \
     zram-tools i2c-tools gpiod python3 upower \
     lightdm lightdm-gtk-greeter xorg xserver-xorg-input-libinput x11-xserver-utils xinput \
-    kde-plasma-desktop plasma-nm plasma-pa powerdevil bluedevil systemsettings konsole dolphin \
+    kde-plasma-desktop kwin-x11 plasma-nm plasma-pa powerdevil bluedevil systemsettings konsole dolphin \
     breeze breeze-icon-theme hicolor-icon-theme librsvg2-common fonts-noto-core \
     mesa-utils libgl1-mesa-dri \
     pipewire pipewire-pulse pipewire-alsa wireplumber alsa-utils \
