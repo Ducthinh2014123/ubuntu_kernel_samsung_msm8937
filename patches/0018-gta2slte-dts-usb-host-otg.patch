@@ -1,0 +1,24 @@
+From: Ducthinh2014123 <285386381+Ducthinh2014123@users.noreply.github.com>
+Date: Wed, 16 Dec 2026 19:55:00 +0700
+Subject: [PATCH] arm64: dts: qcom: msm8917-samsung-gta2slte: enable USB host mode for OTG
+
+Pair dr_mode = "host" on the ChipIdea USB controller with SM5703
+OperationMode = 7 (0x57 on I2C 7-0049 reg 0x0c) to provide 5V VBUS
+and enumerate USB OTG peripherals on SM-T385.
+---
+ arch/arm64/boot/dts/qcom/msm8917-samsung-gta2slte.dts | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/arch/arm64/boot/dts/qcom/msm8917-samsung-gta2slte.dts b/arch/arm64/boot/dts/qcom/msm8917-samsung-gta2slte.dts
+index 0000000..1111111 100644
+--- a/arch/arm64/boot/dts/qcom/msm8917-samsung-gta2slte.dts
++++ b/arch/arm64/boot/dts/qcom/msm8917-samsung-gta2slte.dts
+@@ -1215,7 +1215,7 @@
+ 	 * Роль оставляем периферийной: хозяином шины планшету быть не
+ 	 * нужно, а для OTG потребовался бы ещё регулятор vbus.
+ 	 */
+-	dr_mode = "peripheral";
++	dr_mode = "host";
+ 	extcon = <&muic>;
+ 	usb-phy = <&usb_hs_phy>;
+ };
