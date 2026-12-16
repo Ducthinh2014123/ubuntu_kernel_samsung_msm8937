@@ -78,7 +78,8 @@ make -j$(nproc) ARCH=arm64 LLVM=1 Image.gz modules qcom/msm8917-samsung-gta2slte
 ## Branches
 
 - `ubuntu-24.04` — Ubuntu 24.04 (Noble) ARM64 **Desktop (XFCE)**
-- `ubuntu-24.04-gnome` — Ubuntu 24.04 (Noble) ARM64 **GNOME (minimal + LightDM + zram)**
-- `ubuntu-24.04-server` — Ubuntu 24.04 (Noble) ARM64 **Server** (headless, triple-boot capable alongside Desktop & LineageOS)
+- `ubuntu-24.04-gnome` — Ubuntu 24.04 (Noble) ARM64 **GNOME (minimal + LightDM + zram + `GSK_RENDERER=cairo`)**
+- `ubuntu-24.04-kde` — Ubuntu 24.04 (Noble) ARM64 **KDE Plasma (minimal + LightDM + zram + GPIO 129 charging)**
+- `ubuntu-24.04-server` — Ubuntu 24.04 (Noble) ARM64 **Server** (headless, multi-boot capable alongside XFCE/GNOME/KDE & LineageOS)
 
 *No proprietary firmware blobs (`Tfa9890.cnt`, `WCNSS_*`, `adsp.*`, etc.) are included in this repository.*
